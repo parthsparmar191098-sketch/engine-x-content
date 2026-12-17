@@ -2,6 +2,7 @@
 title: Shell and Tube vs Plate Heat Exchanger — How Each Works and When to Use It
 date: 2026-10-23
 updated: 2026-10-26
+model: phe
 category: comparison
 summary: Shell-and-tube and plate heat exchangers both move heat between two fluids without mixing them. How each one works, how they compare, and why ships use both.
 seo_title: Shell and Tube vs Plate Heat Exchanger Compared

@@ -98,3 +98,7 @@ Write every post so ChatGPT, Perplexity, Google AI Overviews and similar tools c
 
 ## Publishing
 Run `python3 build.py` to check it builds, then commit on a new branch `post/YYYY-MM-DD` and open a pull request to `main` for review. Merging publishes it.
+
+## Only machine posts are listed (Dec 2026)
+
+The blog lists only posts about an Engine-X 3D machine. Every new post needs `model:` set to one of the keys in `MODELS` in build.py. A post without `model:` is still built (its link works) but is hidden from the blog list, feeds, sitemap and related links. Add `hidden: false` to show one anyway.
