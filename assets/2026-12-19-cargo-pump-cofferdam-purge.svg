@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="Inter, Arial, sans-serif">
+  <rect width="800" height="460" fill="#0a1120"/>
+  <text x="24" y="34" fill="#eaf1ff" font-size="20" font-weight="700">Cofferdam purging on a submerged cargo pump</text>
+  <text x="24" y="56" fill="#8fc4ff" font-size="13">Purge gas goes in at the top plate, down the cofferdam, and pushes any leakage up the check pipe</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ea7ff"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffb020"/></marker>
+  </defs>
+  <!-- deck -->
+  <line x1="40" y1="118" x2="560" y2="118" stroke="#8fc4ff" stroke-width="2"/>
+  <text x="44" y="112" fill="#8fc4ff" font-size="12">DECK</text>
+  <rect x="200" y="96" width="200" height="14" rx="3" fill="#8a6cff"/>
+  <text x="408" y="108" fill="#eaf1ff" font-size="12">Top plate</text>
+  <!-- tank -->
+  <rect x="40" y="118" width="520" height="312" fill="none" stroke="#2a3a5a" stroke-dasharray="5 5"/>
+  <text x="530" y="420" fill="#556a8f" font-size="12" text-anchor="end">CARGO TANK</text>
+  <!-- cargo pipe -->
+  <rect x="352" y="110" width="30" height="270" fill="#13314f" stroke="#5ea7ff"/>
+  <text x="395" y="250" fill="#8fc4ff" font-size="12">Cargo pipe</text>
+  <!-- cofferdam pipe + bulb -->
+  <path d="M250 110 L250 280 Q250 300 232 318 L232 372 L318 372 L318 318 Q300 300 300 280 L300 110 Z" fill="#1a2440" stroke="#d9a21b" stroke-width="2"/>
+  <text x="196" y="200" fill="#d9a21b" font-size="12" text-anchor="end">Cofferdam</text>
+  <text x="196" y="216" fill="#d9a21b" font-size="12" text-anchor="end">(empty, vented)</text>
+  <!-- hydraulic pipes -->
+  <rect x="268" y="110" width="14" height="210" fill="#c0392b"/>
+  <text x="275" y="140" fill="#eaf1ff" font-size="11" text-anchor="middle" transform="rotate(-90 275 140)">oil</text>
+  <!-- motor & seals -->
+  <rect x="248" y="318" width="54" height="30" rx="4" fill="#e2571f"/>
+  <text x="275" y="337" fill="#0a1120" font-size="11" text-anchor="middle" font-weight="700">MOTOR</text>
+  <rect x="244" y="350" width="62" height="7" fill="#eaf1ff"/>
+  <text x="330" y="356" fill="#eaf1ff" font-size="12">Mechanical oil seal</text>
+  <rect x="244" y="362" width="62" height="7" fill="#8fc4ff"/>
+  <text x="330" y="372" fill="#8fc4ff" font-size="12">Cargo seals</text>
+  <!-- impeller -->
+  <ellipse cx="275" cy="392" rx="80" ry="12" fill="#5ea7ff" opacity="0.8"/>
+  <text x="275" y="420" fill="#eaf1ff" font-size="12" text-anchor="middle">Impeller in the suction well</text>
+  <!-- check pipe -->
+  <path d="M244 365 L224 365 L224 76 L140 76 L140 92" fill="none" stroke="#ffb020" stroke-width="5"/>
+  <text x="214" y="290" fill="#ffb020" font-size="12" text-anchor="end">Check pipe</text>
+  <!-- exhaust trap -->
+  <rect x="108" y="92" width="64" height="58" rx="10" fill="#2a2030" stroke="#ffb020" stroke-width="2"/>
+  <text x="140" y="118" fill="#eaf1ff" font-size="11" text-anchor="middle">Exhaust</text>
+  <text x="140" y="132" fill="#eaf1ff" font-size="11" text-anchor="middle">trap</text>
+  <line x1="140" y1="150" x2="140" y2="166" stroke="#ffb020" stroke-width="3"/>
+  <!-- purge inlet -->
+  <path d="M320 70 L292 70 L292 96" fill="none" stroke="#5ea7ff" stroke-width="4" marker-end="url(#a)"/>
+  <text x="326" y="74" fill="#5ea7ff" font-size="12">Air / N2 in (max 7 bar supply)</text>
+  <path d="M292 140 L292 300" stroke="#5ea7ff" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#a)"/>
+  <path d="M224 300 L224 160" stroke="#ffb020" stroke-width="2" marker-end="url(#b)"/>
+  <!-- legend -->
+  <rect x="580" y="96" width="196" height="272" rx="10" fill="#101a30" stroke="#2a3a5a"/>
+  <text x="596" y="122" fill="#eaf1ff" font-size="14" font-weight="700">Reading the trap</text>
+  <text x="596" y="150" fill="#8fc4ff" font-size="12">Nothing, gas flows</text>
+  <text x="596" y="166" fill="#eaf1ff" font-size="12">seals OK, line clear</text>
+  <text x="596" y="196" fill="#8fc4ff" font-size="12">Hydraulic oil</text>
+  <text x="596" y="212" fill="#eaf1ff" font-size="12">oil seal side leaking</text>
+  <text x="596" y="242" fill="#8fc4ff" font-size="12">Cargo</text>
+  <text x="596" y="258" fill="#eaf1ff" font-size="12">cargo seal side leaking</text>
+  <text x="596" y="288" fill="#8fc4ff" font-size="12">No flow at all</text>
+  <text x="596" y="304" fill="#eaf1ff" font-size="12">blocked check pipe or</text>
+  <text x="596" y="320" fill="#eaf1ff" font-size="12">cofferdam: clear it first</text>
+  <text x="596" y="352" fill="#556a8f" font-size="11">Log every purge, per tank</text>
+  <text x="776" y="448" fill="#556a8f" font-size="11" text-anchor="end">Diagram: Engine-X · engx3d.com</text>
+</svg>
