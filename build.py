@@ -97,10 +97,11 @@ MODELS = {
     "butterflyvalve": ("Butterfly Valve", "NPS 6 lug butterfly valve, concentric and rubber seated, with a 24 : 1 worm gear operator: disc, stem, seat, gearbox and handwheel."),
     "hydraulics": ("Hydraulic Pump & Cylinder", "16 cm³/rev gear pump, tank, relief valve and 4/3 valve driving a 63/36 mm double-acting tie-rod cylinder."),
     "alternator": ("Alternator", "100 kVA brushless 4-pole genset alternator, 400 V 50 Hz: salient-pole rotor, stator windings, exciter, rotating diodes, AVR and SAE coupling."),
+    "cargopump": ("Submerged cargo pump", "Hydraulic deepwell cargo pump of a chemical tanker, Framo SD150 style: impeller in the suction well, hydraulic motor, vented cofferdam, cargo and stripping pipes, STC valve."),
 }
 # Free 3D model pages on engx3d.com/3d-models/ (slug, different parts to download)
 MODEL_PAGES = {"turbo": ("turbocharger", 34), "pump": ("centrifugal-pump", 20), "pulleybelt": ("v-belt-drive", 20),
-               "gearbox": ("gear-reducer", 29), "diesel855": ("marine-diesel-engine", 62), "phe": ("plate-heat-exchanger", 22), "aircomp": ("reciprocating-air-compressor", 43), "planetary": ("planetary-gearbox", 27), "turbofan": ("turbofan-engine", 39), "gatevalve": ("gate-valve", 22), "differential": ("car-differential", 34), "carengine": ("car-engine", 44), "inductionmotor": ("induction-motor", 21), "manualgearbox": ("manual-gearbox", 42), "butterflyvalve": ("butterfly-valve", 21), "hydraulics": ("hydraulic-cylinder", 34), "alternator": ("alternator", 26)}
+               "gearbox": ("gear-reducer", 29), "diesel855": ("marine-diesel-engine", 62), "phe": ("plate-heat-exchanger", 22), "aircomp": ("reciprocating-air-compressor", 43), "planetary": ("planetary-gearbox", 27), "turbofan": ("turbofan-engine", 39), "gatevalve": ("gate-valve", 22), "differential": ("car-differential", 34), "carengine": ("car-engine", 44), "inductionmotor": ("induction-motor", 21), "manualgearbox": ("manual-gearbox", 42), "butterflyvalve": ("butterfly-valve", 21), "hydraulics": ("hydraulic-cylinder", 34), "alternator": ("alternator", 26), "cargopump": ("submerged-cargo-pump", 44)}
 LIST_KEYS = ("sources", "takeaways", "faq")
 SIMPLE_KEYS = ("category", "tag", "date", "updated", "model", "draft", "image", "video")
 WORDS_PER_MIN = 220
