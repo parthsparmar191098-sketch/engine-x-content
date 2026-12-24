@@ -21,6 +21,8 @@ Each post is a Markdown file with a simple header:
     tldr: One sentence shown at the end of the post.    # optional
     field_note: What Parth has seen first-hand on this topic (dry dock, workshop)  # optional
     draft: false              # optional, true = not published
+    hidden: false             # optional. Posts without a model: are hidden from the blog by default;
+                              # hidden: false shows one anyway, hidden: true hides a model post
     takeaways:                # optional, 3-5 short bullet points
     - First key point
     - Second key point
@@ -103,7 +105,7 @@ MODELS = {
 MODEL_PAGES = {"turbo": ("turbocharger", 34), "pump": ("centrifugal-pump", 20), "pulleybelt": ("v-belt-drive", 20),
                "gearbox": ("gear-reducer", 29), "diesel855": ("marine-diesel-engine", 62), "phe": ("plate-heat-exchanger", 22), "aircomp": ("reciprocating-air-compressor", 43), "planetary": ("planetary-gearbox", 27), "turbofan": ("turbofan-engine", 39), "gatevalve": ("gate-valve", 22), "differential": ("car-differential", 34), "carengine": ("car-engine", 44), "inductionmotor": ("induction-motor", 21), "manualgearbox": ("manual-gearbox", 42), "butterflyvalve": ("butterfly-valve", 21), "hydraulics": ("hydraulic-cylinder", 34), "alternator": ("alternator", 26), "cargopump": ("submerged-cargo-pump", 44)}
 LIST_KEYS = ("sources", "takeaways", "faq")
-SIMPLE_KEYS = ("category", "tag", "date", "updated", "model", "draft", "image", "video")
+SIMPLE_KEYS = ("category", "tag", "date", "updated", "model", "draft", "hidden", "image", "video")
 WORDS_PER_MIN = 220
 
 e = html.escape
@@ -189,6 +191,10 @@ def parse(path):
     meta["lede_words"] = len(re.sub(r"<[^>]+>", " ", first.group(1)).split()) if first else 0
     meta["minutes"] = max(1, round(meta["words"] / WORDS_PER_MIN))
     meta["draft"] = meta.get("draft", "false").lower() == "true"
+    # Only posts about an Engine-X 3D machine are listed on the blog. Other posts still have
+    # their page (old links keep working) but are left out of the list, feeds, sitemap and links.
+    h = meta.get("hidden", "").lower()
+    meta["hidden"] = (h == "true") if h in ("true", "false") else (meta.get("model") not in MODELS)
     return meta
 
 
@@ -554,7 +560,10 @@ def render_index(posts):
     out.append(f'  <h1>{e(SITE["title"])}</h1>\n')
     out.append(f'  <p class="sub">{e(SITE["description"])}</p>\n')
     out.append('  <div class="filters" role="tablist">\n')
+    present = {p["category"] for p in posts}
     for key, label in FILTERS:
+        if key != "all" and key not in present:
+            continue
         cls = "chip on" if key == "all" else "chip"
         out.append(f'    <button class="{cls}" data-f="{key}">{e(label)}</button>\n')
     out.append('  </div>\n  <div id="list">\n')
@@ -663,7 +672,9 @@ def main():
     if (ROOT / "assets").exists():
         shutil.copytree(ROOT / "assets", OUT / "assets")
 
-    for p in posts:
+    every = posts
+    posts = [p for p in every if not p["hidden"]]
+    for p in every:
         (OUT / "posts" / f"{p['slug']}.html").write_text(render_post(p, posts), encoding="utf-8")
     (OUT / "index.html").write_text(render_index(posts), encoding="utf-8")
     (OUT / "rss.xml").write_text(render_rss(posts), encoding="utf-8")
@@ -688,7 +699,7 @@ def main():
             print(f"warning: {p['slug']}: seo_title is {len(seo_title(p))} chars / seo_description {len(p['seo_description'])} chars, keep to 60 / 155")
         for q, n in long_answers(p["body_html"]):
             print(f"warning: {p['slug']}: answer under '{q}' is {n} words, keep the first paragraph to 40-60")
-    print(f"built {len(posts)} posts -> {OUT}")
+    print(f"built {len(every)} post pages, {len(posts)} listed on the blog, {len(every) - len(posts)} hidden -> {OUT}")
 
 
 if __name__ == "__main__":

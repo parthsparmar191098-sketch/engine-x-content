@@ -1,6 +1,7 @@
 ---
 title: Why Big Ships Use Two-Stroke Engines (and Smaller Ones Use Four-Stroke)
 date: 2026-10-23
+model: diesel855
 category: comparison
 summary: Container ships and tankers run on huge slow-speed two-stroke diesels bolted straight to the propeller. Why that works, how it compares with four-stroke engines, and where each is used.
 seo_title: Why Big Ships Use Two-Stroke Engines, Not Four-Stroke
