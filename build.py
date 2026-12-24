@@ -240,9 +240,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:image" content="{image}">
 {extra}
 <link rel="alternate" type="application/rss+xml" title="Engine-X Blog" href="{base}/rss.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://engx3d.com/fonts/fonts.css">
 <link rel="stylesheet" href="{base}/style.css">
 {jsonld}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6280235034781345" crossorigin="anonymous"></script>
